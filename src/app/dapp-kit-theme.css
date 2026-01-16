@@ -1,0 +1,99 @@
+/* Override dapp-kit default styles */
+
+/* Force dark theme on ALL dapp-kit elements */
+[data-dapp-kit],
+[data-dapp-kit] *,
+[data-radix-portal],
+[data-radix-portal] * {
+  --dapp-kit-bg: #1e1e2e;
+  --dapp-kit-bg-secondary: #2a2a3e;
+  --dapp-kit-text: #ffffff;
+  --dapp-kit-text-secondary: #b0b0c0;
+  --dapp-kit-border: #444466;
+  --dapp-kit-primary: #06b6d4;
+}
+
+/* Connect Button */
+[data-dapp-kit] button,
+button[data-dapp-kit] {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+/* Modal Overlay */
+[data-radix-portal] > div[data-state="open"] {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Modal Content Box */
+[data-radix-portal] [role="dialog"],
+[data-radix-portal] [data-state="open"][role="dialog"],
+[data-radix-portal] > div > div[role="dialog"] {
+  background: #1e1e2e !important;
+  background-color: #1e1e2e !important;
+  border: 1px solid #444466 !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+}
+
+/* Force all text white in modal */
+[data-radix-portal] [role="dialog"] h1,
+[data-radix-portal] [role="dialog"] h2,
+[data-radix-portal] [role="dialog"] h3,
+[data-radix-portal] [role="dialog"] h4,
+[data-radix-portal] [role="dialog"] p,
+[data-radix-portal] [role="dialog"] span,
+[data-radix-portal] [role="dialog"] div,
+[data-radix-portal] [role="dialog"] label,
+[data-radix-portal] [role="dialog"] a {
+  color: #ffffff !important;
+}
+
+/* Wallet list container */
+[data-radix-portal] [role="dialog"] ul {
+  background: transparent !important;
+  padding: 8px !important;
+}
+
+/* Individual wallet items */
+[data-radix-portal] [role="dialog"] li,
+[data-radix-portal] [role="dialog"] li > button,
+[data-radix-portal] [role="dialog"] li > div {
+  background: #2a2a3e !important;
+  background-color: #2a2a3e !important;
+  border: 1px solid #444466 !important;
+  border-radius: 12px !important;
+  margin-bottom: 8px !important;
+  color: #ffffff !important;
+}
+
+[data-radix-portal] [role="dialog"] li:hover,
+[data-radix-portal] [role="dialog"] li > button:hover,
+[data-radix-portal] [role="dialog"] li > div:hover {
+  background: #3a3a4e !important;
+  background-color: #3a3a4e !important;
+}
+
+/* Close button */
+[data-radix-portal] [role="dialog"] button[aria-label] {
+  background: #3a3a4e !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+/* Links */
+[data-radix-portal] [role="dialog"] a {
+  color: #06b6d4 !important;
+}
+
+/* Images/icons - keep transparent */
+[data-radix-portal] [role="dialog"] img,
+[data-radix-portal] [role="dialog"] svg {
+  background: transparent !important;
+}

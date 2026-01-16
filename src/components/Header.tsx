@@ -22,13 +22,13 @@ export function Header() {
         <div className="flex items-center gap-3">
           {account && (
             <div className="hidden md:flex items-center gap-2 bg-slate-800/50 rounded-lg px-3 py-1.5 text-sm border border-slate-700/50">
-              <span className="w-2 h-2 bg-green-400 rounded-full" />
-              <span className="text-slate-400">
+              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+              <span className="text-slate-300">
                 {account.address.slice(0, 6)}...{account.address.slice(-4)}
               </span>
             </div>
           )}
-          <ConnectButton connectText="Connect Wallet" />
+          <ConnectButton />
         </div>
       </div>
 
