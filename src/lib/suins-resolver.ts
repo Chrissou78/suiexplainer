@@ -5,6 +5,13 @@ import { SuiClient } from '@mysten/sui/client';
 // Cache for resolved names (address -> name)
 const nameCache = new Map<string, string | null>();
 
+// Type for the RPC response
+interface NameServiceResponse {
+  data?: string[];
+  nextCursor?: string | null;
+  hasNextPage?: boolean;
+}
+
 /**
  * Resolves a Sui address to its SuiNS name (if one exists)
  * Uses suix_resolveNameServiceNames RPC method
@@ -24,7 +31,7 @@ export async function resolveAddressToName(
       address,
       null, // cursor
       1,    // limit - we only need the primary name
-    ]);
+    ]) as NameServiceResponse;
 
     const names = response?.data || [];
     const primaryName = names.length > 0 ? names[0] : null;

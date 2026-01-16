@@ -35,14 +35,12 @@ export function useTransactionExplainer(): UseTransactionExplainerReturn {
       setNameMap(new Map());
 
       try {
-        // Extract and validate digest
         const digest = extractDigest(input);
 
         if (!isValidDigest(digest)) {
           throw new Error("Invalid transaction digest. Please check the format and try again.");
         }
 
-        // Fetch transaction from blockchain
         const txResponse = await suiClient.getTransactionBlock({
           digest,
           options: {
@@ -54,14 +52,11 @@ export function useTransactionExplainer(): UseTransactionExplainerReturn {
           },
         });
 
-        // Cast to any to avoid type mismatch between @mysten/dapp-kit and @mysten/sui
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const tx = txResponse as any;
+        // Type assertion to bridge package type mismatch
+        const tx = txResponse as Parameters<typeof parseTransaction>[0];
 
-        // Extract all coin types from balance changes
         const coinTypes = extractCoinTypes(tx);
 
-        // Fetch coin metadata and SuiNS names in parallel
         const [coinMetadataMap, resolvedNames] = await Promise.all([
           getMultipleCoinMetadata(coinTypes),
           resolveAddresses(extractAddresses(tx)),
@@ -69,7 +64,6 @@ export function useTransactionExplainer(): UseTransactionExplainerReturn {
 
         setNameMap(resolvedNames);
 
-        // Parse transaction with resolved names AND coin metadata
         const parsed = parseTransaction(tx, resolvedNames, coinMetadataMap);
         setTransaction(parsed);
 

@@ -33,29 +33,31 @@ export function useWalletTransactions(): UseWalletTransactionsReturn {
   const [hasMore, setHasMore] = useState(false);
   const [cursor, setCursor] = useState<string | null>(null);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const parseTransaction = (tx: any): WalletTransaction => {
-    const gasUsed = tx.effects?.gasUsed;
+  const parseTransaction = (tx: Record<string, unknown>): WalletTransaction => {
+    const effects = tx.effects as Record<string, unknown> | undefined;
+    const gasUsed = effects?.gasUsed as Record<string, string> | undefined;
     let totalGas = "0";
     
     if (gasUsed) {
-      const computation = BigInt(gasUsed.computationCost);
-      const storage = BigInt(gasUsed.storageCost);
-      const rebate = BigInt(gasUsed.storageRebate);
+      const computation = BigInt(gasUsed.computationCost || "0");
+      const storage = BigInt(gasUsed.storageCost || "0");
+      const rebate = BigInt(gasUsed.storageRebate || "0");
       const total = computation + storage - rebate;
       totalGas = (Number(total) / 1_000_000_000).toFixed(4);
     }
 
-    // Determine transaction kind
     let kind = "Unknown";
-    const txData = tx.transaction?.data?.transaction;
-    if (txData && "kind" in txData) {
-      kind = txData.kind as string;
-    } else if (txData && "transactions" in txData) {
+    const transaction = tx.transaction as Record<string, unknown> | undefined;
+    const data = transaction?.data as Record<string, unknown> | undefined;
+    const txInner = data?.transaction as Record<string, unknown> | undefined;
+    
+    if (txInner && "kind" in txInner) {
+      kind = txInner.kind as string;
+    } else if (txInner && "transactions" in txInner) {
       const txTypes = new Set<string>();
-      const transactions = txData.transactions as Array<Record<string, unknown>>;
+      const txList = txInner.transactions as Array<Record<string, unknown>>;
       
-      for (const t of transactions) {
+      for (const t of txList) {
         if ("MoveCall" in t) txTypes.add("Move Call");
         if ("TransferObjects" in t) txTypes.add("Transfer");
         if ("SplitCoins" in t) txTypes.add("Split");
@@ -67,10 +69,12 @@ export function useWalletTransactions(): UseWalletTransactionsReturn {
       kind = txTypes.size > 0 ? Array.from(txTypes).join(", ") : "PTB";
     }
 
+    const status = effects?.status as Record<string, string> | undefined;
+
     return {
-      digest: tx.digest,
-      timestampMs: tx.timestampMs || null,
-      status: tx.effects?.status?.status === "success" ? "success" : "failure",
+      digest: tx.digest as string,
+      timestampMs: (tx.timestampMs as string) || null,
+      status: status?.status === "success" ? "success" : "failure",
       kind,
       gasUsed: totalGas,
     };
@@ -100,7 +104,7 @@ export function useWalletTransactions(): UseWalletTransactionsReturn {
           order: "descending",
         });
 
-        const parsed = response.data.map(parseTransaction);
+        const parsed = response.data.map((tx) => parseTransaction(tx as unknown as Record<string, unknown>));
 
         if (loadMore) {
           setTransactions((prev) => [...prev, ...parsed]);

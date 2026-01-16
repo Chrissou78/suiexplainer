@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import type { DeFiOperation } from "@/types";
 import { ACTION_ICONS } from "@/lib/constants";
-import { isLPToken, truncateAddress } from "@/lib/formatters";
+import { isLPToken } from "@/lib/formatters";
 
 interface DeFiOperationCardProps {
   operation: DeFiOperation;
@@ -53,7 +54,14 @@ export function DeFiOperationCard({ operation, senderAddress, senderName }: DeFi
                 <div key={`out-${i}`} className="flex items-center gap-2">
                   <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-1.5 flex-1">
                     {token.iconUrl ? (
-                      <img src={token.iconUrl} alt="" className="w-5 h-5 rounded-full" />
+                      <Image 
+                        src={token.iconUrl} 
+                        alt="" 
+                        width={20}
+                        height={20}
+                        className="w-5 h-5 rounded-full" 
+                        unoptimized
+                      />
                     ) : (
                       <span>{isLP ? "🎫" : "🪙"}</span>
                     )}
@@ -77,7 +85,14 @@ export function DeFiOperationCard({ operation, senderAddress, senderName }: DeFi
                   <span className="text-green-400">←</span>
                   <div className="flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-lg px-3 py-1.5 flex-1">
                     {token.iconUrl ? (
-                      <img src={token.iconUrl} alt="" className="w-5 h-5 rounded-full" />
+                      <Image 
+                        src={token.iconUrl} 
+                        alt="" 
+                        width={20}
+                        height={20}
+                        className="w-5 h-5 rounded-full" 
+                        unoptimized
+                      />
                     ) : (
                       <span>{isLP ? "🎫" : "🪙"}</span>
                     )}
