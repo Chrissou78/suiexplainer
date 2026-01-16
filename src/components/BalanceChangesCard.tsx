@@ -63,7 +63,10 @@ export function BalanceChangesCard({ changes, nameMap }: BalanceChangesCardProps
                           <Image
                             src={change.iconUrl}
                             alt={change.coinSymbol}
+                            width={24}
+                            height={24}
                             className="w-6 h-6 rounded-full"
+                            unoptimized
                             onError={(e) => {
                               (e.target as HTMLImageElement).style.display = "none";
                             }}
