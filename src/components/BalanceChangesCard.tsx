@@ -2,6 +2,7 @@
 
 import type { EnhancedBalanceChange, NameMap } from "@/types";
 import { truncateAddress, isLPToken } from "@/lib/formatters";
+import Image from 'next/image';
 
 interface BalanceChangesCardProps {
   changes: EnhancedBalanceChange[];
@@ -59,7 +60,7 @@ export function BalanceChangesCard({ changes, nameMap }: BalanceChangesCardProps
                       <div className="flex items-center gap-3">
                         {/* Token Icon */}
                         {change.iconUrl ? (
-                          <img
+                          <Image
                             src={change.iconUrl}
                             alt={change.coinSymbol}
                             className="w-6 h-6 rounded-full"
