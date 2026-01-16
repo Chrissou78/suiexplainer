@@ -6,7 +6,7 @@ import { useSuiNSResolver } from "./useSuiNSResolver";
 import { useCoinMetadata } from "./useCoinMetadata";
 import { parseTransaction, extractAddresses, extractCoinTypes } from "@/lib/transaction-parser";
 import { extractDigest, isValidDigest } from "@/lib/formatters";
-import type { ParsedTransaction, NameMap, CoinMetadataMap } from "@/types";
+import type { ParsedTransaction, NameMap } from "@/types";
 
 interface UseTransactionExplainerReturn {
   transaction: ParsedTransaction | null;
@@ -54,19 +54,23 @@ export function useTransactionExplainer(): UseTransactionExplainerReturn {
           },
         });
 
+        // Cast to any to avoid type mismatch between @mysten/dapp-kit and @mysten/sui
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const tx = txResponse as any;
+
         // Extract all coin types from balance changes
-        const coinTypes = extractCoinTypes(txResponse);
+        const coinTypes = extractCoinTypes(tx);
 
         // Fetch coin metadata and SuiNS names in parallel
         const [coinMetadataMap, resolvedNames] = await Promise.all([
           getMultipleCoinMetadata(coinTypes),
-          resolveAddresses(extractAddresses(txResponse)),
+          resolveAddresses(extractAddresses(tx)),
         ]);
 
         setNameMap(resolvedNames);
 
         // Parse transaction with resolved names AND coin metadata
-        const parsed = parseTransaction(txResponse, resolvedNames, coinMetadataMap);
+        const parsed = parseTransaction(tx, resolvedNames, coinMetadataMap);
         setTransaction(parsed);
 
       } catch (err: unknown) {

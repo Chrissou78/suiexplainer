@@ -2,7 +2,6 @@
 
 import { useState, useCallback } from "react";
 import { useCurrentAccount, useSuiClient } from "@mysten/dapp-kit";
-import type { SuiTransactionBlockResponse } from "@mysten/sui/client";
 
 interface WalletTransaction {
   digest: string;
@@ -34,7 +33,8 @@ export function useWalletTransactions(): UseWalletTransactionsReturn {
   const [hasMore, setHasMore] = useState(false);
   const [cursor, setCursor] = useState<string | null>(null);
 
-  const parseTransaction = (tx: SuiTransactionBlockResponse): WalletTransaction => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const parseTransaction = (tx: any): WalletTransaction => {
     const gasUsed = tx.effects?.gasUsed;
     let totalGas = "0";
     
